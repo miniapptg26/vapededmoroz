@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VAPE DED | NEW YEAR 2027</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080612;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  background:
+    radial-gradient(circle, #7925ff33, transparent 35%),
+    radial-gradient(circle at 70% 70%, #00eaff22, transparent 40%);
+  animation: backgroundMove 12s infinite alternate;
+  z-index: -1;
+}
+
+@keyframes backgroundMove {
+  to { transform: translate(10%, 5%) rotate(20deg); }
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 15px;
+}
+
+.logo {
+  font-size: clamp(40px, 9vw, 85px);
+  font-weight: 1000;
+  letter-spacing: 5px;
+  color: #fff;
+  text-shadow:
+    0 0 10px #a000ff,
+    0 0 30px #a000ff,
+    0 0 60px #00d9ff;
+  animation: logoGlow 2s infinite alternate;
+}
+
+@keyframes logoGlow {
+  to {
+    text-shadow:
+      0 0 15px #00eaff,
+      0 0 40px #00eaff,
+      0 0 80px #8a00ff;
+  }
+}
+
+.subtitle {
+  color: #00eaff;
+  letter-spacing: 6px;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+.year {
+  margin-top: 35px;
+  font-size: clamp(55px, 12vw, 100px);
+  font-weight: 900;
+  background: linear-gradient(90deg, #a600ff, #00eaff, #ff35c8);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 15px #8b00ff);
+}
+
+.tree {
+  font-size: 105px;
+  margin: 10px;
+  filter: drop-shadow(0 0 25px #00eaff);
+  animation: tree 3s infinite ease-in-out;
+}
+
+@keyframes tree {
+  50% { transform: scale(1.1) rotate(3deg); }
+}
+
+.card {
+  max-width: 700px;
+  width: 95%;
+  padding: 28px 20px;
+  margin: 20px 0;
+  background: #ffffff0b;
+  border: 1px solid #a000ff;
+  border-radius: 22px;
+  box-shadow:
+    0 0 20px #9b00ff55,
+    inset 0 0 20px #00d9ff11;
+  backdrop-filter: blur(10px);
+}
+
+.card h2 {
+  color: #00eaff;
+  margin-bottom: 20px;
+  text-shadow: 0 0 15px #00eaff;
+}
+
+.message {
+  font-size: clamp(17px, 3vw, 23px);
+  line-height: 1.7;
+  color: #eee5ff;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: appear .7s;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+button {
+  padding: 15px 25px;
+  margin: 10px;
+  border: 1px solid #00eaff;
+  border-radius: 12px;
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  background: linear-gradient(120deg, #7900c9, #064d9c);
+  box-shadow: 0 0 20px #8500ff77;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 30px #00eaff;
+}
+
+.smoke {
+  position: fixed;
+  bottom: -100px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #9c45ff55,
+    #00d9ff22,
+    transparent 70%
+  );
+  filter: blur(18px);
+  animation: smoke 9s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes smoke {
+  0% {
+    transform: translateY(0) scale(.5);
+    opacity: 0;
+  }
+  30% { opacity: .8; }
+  100% {
+    transform: translateY(-110vh) translateX(100px) scale(2.5);
+    opacity: 0;
+  }
+}
+
+.snow {
+  position: fixed;
+  top: -20px;
+  z-index: 1;
+  pointer-events: none;
+  color: #fff;
+  text-shadow: 0 0 10px #00eaff;
+  animation: snowFall linear forwards;
+}
+
+@keyframes snowFall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+.footer {
+  margin-top: 25px;
+  color: #a7a0c9;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+
+  <div class="logo">VAPE DED</div>
+
+  <div class="subtitle">
+    NEW YEAR • 2027
+  </div>
+
+  <div class="year">2027</div>
+
+  <div class="tree">🎄</div>
+
+  <div class="card">
+    <h2>💜 ПОЗДРАВЛЕНИЕ ОТ КОМАНДЫ</h2>
+
+    <div class="message" id="message">
+      Друзья! Команда Вейп Деда поздравляет
+      вас с наступающим Новым 2027 годом!
+      Желаем счастья, здоровья, добра,
+      исполнения желаний и побольше
+      ярких моментов в жизни! 💜
+    </div>
+  </div>
+
+  <button onclick="nextGreeting()">
+    ✨ ЕЩЁ ПОЗДРАВЛЕНИЕ
+  </button>
+
+  <button onclick="celebrate()">
+    🎆 ЗАПУСТИТЬ САЛЮТ
+  </button>
+
+  <div style="font-size:45px;margin-top:20px">
+    🎁 🥂 🎄
+  </div>
+
+  <div class="footer">
+    С любовью и уважением — команда VAPE DED 💜<br>
+    Пусть 2027 год будет незабываемым!<br>
+    © VAPE DED TEAM
+  </div>
+
+</div>
+
+<script>
+
+// ПОЗДРАВЛЕНИЯ ОТ КОМАНДЫ
+
+const greetings = [
+`💜 Друзья! Команда Вейп Деда поздравляет
+вас с Новым 2027 годом! Желаем счастья,
+здоровья, добра и исполнения всех желаний!`,
+
+`🎄 Пусть в новом году будет больше
+радостных событий, приятных встреч,
+верных друзей и незабываемых впечатлений!
+С любовью, VAPE DED!`,
+
+`🔥 Спасибо каждому, кто был с нами
+в этом году! Вы — часть нашей большой
+истории. Впереди новые эмоции и новые
+достижения! Ваша команда Вейп Деда!`,
+
+`✨ Желаем, чтобы 2027 год открыл перед
+вами новые возможности, подарил
+уверенность в завтрашнем дне и
+множество счастливых моментов!`,
+
+`🥂 Пусть дома всегда будет тепло,
+на душе спокойно, рядом будут любимые
+люди, а поводов для улыбки станет
+в тысячу раз больше!`,
+
+`💜 От всей команды VAPE DED:
+спасибо за вашу поддержку, доверие
+и то, что остаетесь с нами!
+С Новым годом, друзья!`,
+
+`🎆 С Новым 2027 годом!
+Пусть старые заботы останутся позади,
+а впереди ждут только яркие события,
+новые победы и море позитива!`
+];
+
+let index = 0;
+
+function nextGreeting() {
+  index = (index + 1) % greetings.length;
+
+  const message = document.getElementById("message");
+
+  message.style.animation = "none";
+  message.offsetHeight;
+
+  message.textContent = greetings[index];
+  message.style.animation = "appear .7s";
+}
+
+// АНИМИРОВАННЫЙ СНЕГ
+
+setInterval(() => {
+  const snow = document.createElement("div");
+
+  snow.className = "snow";
+  snow.textContent = ["❄", "✦", "❅"][
+    Math.floor(Math.random() * 3)
+  ];
+
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.fontSize = 10 + Math.random() * 20 + "px";
+  snow.style.animationDuration = 4 + Math.random() * 7 + "s";
+
+  document.body.appendChild(snow);
+
+  setTimeout(() => snow.remove(), 12000);
+}, 130);
+
+// АНИМИРОВАННЫЙ НЕОНОВЫЙ ДЫМ
+
+setInterval(() => {
+  const smoke = document.createElement("div");
+
+  smoke.className = "smoke";
+  smoke.style.left = Math.random() * 100 + "vw";
+  smoke.style.animationDuration = 7 + Math.random() * 5 + "s";
+
+  document.body.appendChild(smoke);
+
+  setTimeout(() => smoke.remove(), 12000);
+}, 600);
+
+// ФЕЙЕРВЕРКИ
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+resize();
+window.addEventListener("resize", resize);
+
+let particles = [];
+
+function explode(x, y) {
+  const colors = [
+    "#a000ff",
+    "#00eaff",
+    "#ff35c8",
+    "#ffffff",
+    "#ffd700"
+  ];
+
+  for (let i = 0; i < 80; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 2 + Math.random() * 6;
+
+    particles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 80,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    });
+  }
+}
+
+function celebrate() {
+  for (let i = 0; i < 8; i++) {
+    setTimeout(() => {
+      explode(
+        Math.random() * canvas.width,
+        Math.random() * canvas.height * .6
+      );
+    }, i * 250);
+  }
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach((p, i) => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += .035;
+    p.life--;
+
+    ctx.globalAlpha = Math.max(0, p.life / 80);
+    ctx.fillStyle = p.color;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (p.life <= 0) particles.splice(i, 1);
+  });
+
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+setInterval(() => {
+  explode(
+    Math.random() * canvas.width,
+    Math.random() * canvas.height * .5
+  );
+}, 3500);
+
+</script>
+
+</body>
+</html>
